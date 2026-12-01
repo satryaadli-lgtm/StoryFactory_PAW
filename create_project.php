@@ -1,14 +1,17 @@
 <?php
+session_start();
 require_once 'koneksi.php';
 
-// Jika form disubmit
+if (!isset($_SESSION['user_id'])) {
+    header("Location: login.php");
+    exit;
+}
+
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $title = $_POST['title'];
     $synopsis = $_POST['synopsis'];
     $target_word_count = $_POST['target_word_count'];
-    $user_id = 1; // Kita set hardcode ke 1 dulu karena belum ada sistem login
-
-    // Query untuk menyimpan data
+    $user_id = $_SESSION['user_id'];
     $sql = "INSERT INTO projects (user_id, title, synopsis, target_word_count) 
             VALUES (:user_id, :title, :synopsis, :target_word_count)";
     
@@ -19,7 +22,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $stmt->bindParam(':target_word_count', $target_word_count);
 
     if ($stmt->execute()) {
-        // Jika berhasil, kembalikan ke halaman dashboard
+        
         header("Location: index.php?status=sukses");
         exit;
     } else {
@@ -35,7 +38,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     <title>Buat Proyek Baru | StoryFactory</title>
     <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=League+Spartan:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
-        /* Menggunakan style yang sama agar konsisten */
+        /* Menggunakan style */
         :root { --navy-blue: #1E293B; --warm-amber: #F59E0B; --light-bg: #FAF7F2; --text-dark: #0F172A; }
         body { font-family: 'League Spartan', sans-serif; background-color: var(--light-bg); color: var(--text-dark); margin: 0; }
         header { background-color: var(--navy-blue); color: white; padding: 1rem 2rem; }

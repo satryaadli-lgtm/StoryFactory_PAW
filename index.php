@@ -1,6 +1,18 @@
 <?php 
+session_start();
 require_once 'koneksi.php'; 
-// Nanti kita akan tambahkan logika PHP MVC di sini
+
+if (!isset($_SESSION['user_id'])) {
+    header("Location: login.php");
+    exit;
+}
+
+$user_id = $_SESSION['user_id']; 
+$sql = "SELECT * FROM projects WHERE user_id = :user_id ORDER BY created_at DESC";
+$stmt = $db->prepare($sql);
+$stmt->bindParam(':user_id', $user_id);
+$stmt->execute();
+$projects = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -76,15 +88,68 @@ require_once 'koneksi.php';
             background-color: #d97706;
             color: white;
         }
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .project-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card h3 {
+            font-family: 'DM Serif Display', serif;
+            margin-top: 0;
+            margin-bottom: 0.5rem;
+            color: var(--navy-blue);
+        }
+
+        .project-card p {
+            color: #64748b;
+            font-size: 0.9rem;
+            flex-grow: 1;
+        }
+
+        .meta-data {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--warm-amber);
+            margin-bottom: 1rem;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--navy-blue);
+            border: 2px solid var(--navy-blue);
+            padding: 8px 15px;
+            text-align: center;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 5px;
+            display: block;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--navy-blue);
+            color: white;
+        }
     </style>
 </head>
 <body>
 
     <header>
         <h1 class="logo">Story<span>Factory</span></h1>
-        <nav>
-            <!-- Navigasi sementara -->
-            <a href="#" style="color: white; text-decoration: none;">Logout</a>
+       <nav>
+            <span style="margin-right: 1rem; color: #cbd5e1;">Halo, <?= htmlspecialchars($_SESSION['username']) ?></span>
+            <a href="logout.php" style="color: var(--warm-amber); text-decoration: none; font-weight: 700;">Logout</a>
         </nav>
     </header>
 
@@ -96,7 +161,28 @@ require_once 'koneksi.php';
             <a href="create_project.php" class="btn">+ Buat Proyek Baru</a>
         </div>
         
-        <!-- Nanti kartu daftar novel dari database akan muncul di sini -->
+        
+        <h3 style="font-family: 'DM Serif Display', serif; font-size: 1.8rem; margin-bottom: 0;">Proyek Aktif</h3>
+        
+        <div class="project-grid">
+            <?php if (count($projects) > 0): ?>
+                <?php foreach ($projects as $row): ?>
+                    <div class="project-card">
+                        <h3><?= htmlspecialchars($row['title']) ?></h3>
+                        <div class="meta-data">
+                            Target: <?= number_format($row['target_word_count']) ?> Kata
+                        </div>
+                        <p>
+                            <?= htmlspecialchars(empty($row['synopsis']) ? 'Belum ada sinopsis.' : $row['synopsis']) ?>
+                        </p>
+                       
+                        <a href="workspace.php?id=<?= $row['project_id'] ?>" class="btn-outline">Open Workspace</a>
+                    </div>
+                <?php endforeach; ?>
+            <?php else: ?>
+                <p style="color: #64748b;">Anda belum memiliki proyek novel. Klik tombol di atas untuk mulai membuat!</p>
+            <?php endif; ?>
+        </div>
     </div>
 
 </body>
