@@ -74,37 +74,37 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
     <div class="container">
         <div class="form-card">
-            <h2 style="font-family: 'DM Serif Display', serif; margin-top:0;">Buat Akun Penulis</h2>
+            <h2 style="font-family: 'DM Serif Display', serif; margin-top:0;">Create an author account</h2>
             <?php if (isset($error)): ?>
                 <div class="alert-error"><?= htmlspecialchars($error) ?></div>
             <?php endif; ?>
 
             <form action="" method="POST">
                 <div class="form-group">
-                    <label for="username">Nama Penulis (Username)</label>
-                    <input type="text" id="username" name="username" required placeholder="Contoh: Satrya Adli">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required placeholder="">
                 </div>
 
                 <div class="form-group">
                     <label for="email">Email</label>
-                    <input type="email" id="email" name="email" required placeholder="nama@email.com">
+                    <input type="email" id="email" name="email" required placeholder="">
                 </div>
 
                 <div class="form-group">
                     <label for="password">Password</label>
-                    <input type="password" id="password" name="password" required placeholder="Minimal 6 karakter">
+                    <input type="password" id="password" name="password" required placeholder="at least 6 characters">
                 </div>
 
                 <div class="form-group">
-                    <label for="confirm_password">Konfirmasi Password</label>
-                    <input type="password" id="confirm_password" name="confirm_password" required placeholder="Ulangi password">
+                    <label for="confirm_password">Confirm Password</label>
+                    <input type="password" id="confirm_password" name="confirm_password" required placeholder="Repeat password">
                 </div>
 
-                <button type="submit" class="btn">Daftar Sekarang</button>
+                <button type="submit" class="btn">Register now</button>
             </form>
 
             <div class="auth-link">
-                Sudah punya akun? <a href="login.php">Masuk di sini</a>
+                Already have an account? <a href="login.php">Register here</a>
             </div>
         </div>
     </div>

@@ -46,7 +46,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <title>Tulis Bab Baru | StoryFactory</title>
+    <title>Write New Chapter | StoryFactory</title>
     <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=League+Spartan:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         :root { --navy-blue: #1E293B; --warm-amber: #F59E0B; --light-bg: #FAF7F2; --text-dark: #0F172A; }
@@ -74,27 +74,27 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
     <div class="container">
         <div class="form-card">
-            <h2 style="font-family: 'DM Serif Display', serif; margin-top:0;">Tulis Bab Baru</h2>
+            <h2 style="font-family: 'DM Serif Display', serif; margin-top:0;">Write New Chapter</h2>
             
             <form action="" method="POST">
                 <div class="form-row">
                     <div class="form-group">
-                        <label for="chapter_number">Bab Ke-</label>
+                        <label for="chapter_number">Chapter-</label>
                         <input type="number" id="chapter_number" name="chapter_number" value="<?= $next_num ?>" min="1" required>
                     </div>
                     <div class="form-group">
-                        <label for="title">Judul Bab</label>
-                        <input type="text" id="title" name="title" required placeholder="Contoh: Awal Perjalanan">
+                        <label for="title">Chapter Title</label>
+                        <input type="text" id="title" name="title" required placeholder="Example: The Beginning of the Journey">
                     </div>
                 </div>
                 
                 <div class="form-group">
-                    <label for="content">Isi Naskah Cerita</label>
-                    <textarea id="content" name="content" rows="14" required placeholder="Mulai menulis cerita bab ini di sini..."></textarea>
+                    <label for="content">Content of the Story Script</label>
+                    <textarea id="content" name="content" rows="14" required placeholder="Start writing this chapter of the story here..."></textarea>
                 </div>
                 
-                <button type="submit" class="btn">Simpan Bab</button>
-                <a href="workspace.php?id=<?= $project_id ?>" class="btn btn-cancel">Batal</a>
+                <button type="submit" class="btn">Save Chapter</button>
+                <a href="workspace.php?id=<?= $project_id ?>" class="btn btn-cancel">Cancelled</a>
             </form>
         </div>
     </div>

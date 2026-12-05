@@ -18,7 +18,7 @@ $stmt->execute([':id' => $project_id]);
 $project = $stmt->fetch(PDO::FETCH_ASSOC);
 
 if (!$project) {
-    die("Proyek tidak ditemukan.");
+    die("Project not Found.");
 }
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
@@ -47,7 +47,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <title>Edit Proyek | StoryFactory</title>
+    <title>Edit Project | StoryFactory</title>
     <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=League+Spartan:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         :root { --navy-blue: #1E293B; --warm-amber: #F59E0B; --light-bg: #FAF7F2; --text-dark: #0F172A; }
@@ -73,26 +73,26 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
     <div class="container">
         <div class="form-card">
-            <h2 style="font-family: 'DM Serif Display', serif; margin-top:0;">Edit Proyek Novel</h2>
+            <h2 style="font-family: 'DM Serif Display', serif; margin-top:0;">Edit Novel Project</h2>
             
             <form action="" method="POST">
                 <div class="form-group">
-                    <label for="title">Judul Novel / Proyek</label>
+                    <label for="title">Novel Title</label>
                     <input type="text" id="title" name="title" value="<?= htmlspecialchars($project['title']) ?>" required>
                 </div>
                 
                 <div class="form-group">
-                    <label for="synopsis">Sinopsis Singkat</label>
+                    <label for="synopsis">Brief Synopsis</label>
                     <textarea id="synopsis" name="synopsis" rows="4"><?= htmlspecialchars($project['synopsis']) ?></textarea>
                 </div>
                 
                 <div class="form-group">
-                    <label for="target_word_count">Target Kata (Word Count)</label>
+                    <label for="target_word_count">Word Count</label>
                     <input type="number" id="target_word_count" name="target_word_count" value="<?= htmlspecialchars($project['target_word_count']) ?>" required>
                 </div>
                 
-                <button type="submit" class="btn">Simpan Perubahan</button>
-                <a href="workspace.php?id=<?= $project_id ?>" class="btn btn-cancel">Batal</a>
+                <button type="submit" class="btn">Save Change</button>
+                <a href="workspace.php?id=<?= $project_id ?>" class="btn btn-cancel">cancelled</a>
             </form>
         </div>
     </div>

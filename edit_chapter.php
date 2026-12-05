@@ -80,27 +80,27 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
     <div class="container">
         <div class="form-card">
-            <h2 style="font-family: 'DM Serif Display', serif; margin-top:0;">Edit Naskah Bab</h2>
+            <h2 style="font-family: 'DM Serif Display', serif; margin-top:0;">Edit Chapter Manuscript</h2>
             
             <form action="" method="POST">
                 <div class="form-row">
                     <div class="form-group">
-                        <label for="chapter_number">Bab Ke-</label>
+                        <label for="chapter_number">Chapter-</label>
                         <input type="number" id="chapter_number" name="chapter_number" value="<?= htmlspecialchars($chapter['chapter_number']) ?>" min="1" required>
                     </div>
                     <div class="form-group">
-                        <label for="title">Judul Bab</label>
+                        <label for="title">Chapter Title</label>
                         <input type="text" id="title" name="title" value="<?= htmlspecialchars($chapter['title']) ?>" required>
                     </div>
                 </div>
                 
                 <div class="form-group">
-                    <label for="content">Isi Naskah Cerita (<?= number_format($chapter['word_count']) ?> Kata)</label>
+                    <label for="content">Content of the Story Script(<?= number_format($chapter['word_count']) ?> Kata)</label>
                     <textarea id="content" name="content" rows="14" required><?= htmlspecialchars($chapter['content']) ?></textarea>
                 </div>
                 
-                <button type="submit" class="btn">Simpan Perubahan</button>
-                <a href="workspace.php?id=<?= $project_id ?>" class="btn btn-cancel">Batal</a>
+                <button type="submit" class="btn">Save Change</button>
+                <a href="workspace.php?id=<?= $project_id ?>" class="btn btn-cancel">Cancelled</a>
             </form>
         </div>
     </div>

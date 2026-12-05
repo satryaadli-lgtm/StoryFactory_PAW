@@ -32,7 +32,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         header("Location: workspace.php?id=" . $project_id);
         exit;
     } else {
-        $error = "Gagal menambahkan karakter.";
+        $error = "Failed to add character.";
     }
 }
 ?>
@@ -41,7 +41,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <title>Add Karakter | StoryFactory</title>
+    <title>Add Character | StoryFactory</title>
     <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=League+Spartan:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         :root { --navy-blue: #1E293B; --warm-amber: #F59E0B; --light-bg: #FAF7F2; --text-dark: #0F172A; }
@@ -67,37 +67,37 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
     <div class="container">
         <div class="form-card">
-            <h2 style="font-family: 'DM Serif Display', serif; margin-top:0;">Tambah Karakter Baru</h2>
+            <h2 style="font-family: 'DM Serif Display', serif; margin-top:0;">Add new Character</h2>
             <?php if(isset($error)) echo "<p style='color:red;'>$error</p>"; ?>
             
             <form action="" method="POST">
                 <div class="form-group">
-                    <label for="name">Nama Karakter</label>
-                    <input type="text" id="name" name="name" required placeholder="Contoh: Kaelen Vance">
+                    <label for="name">Character Name</label>
+                    <input type="text" id="name" name="name" required placeholder="Example: Satrya Bhayangkara">
                 </div>
 
                 <div class="form-group">
-                    <label for="role">Peran (Role)</label>
+                    <label for="role">Role</label>
                     <select id="role" name="role">
                         <option value="Protagonis">Protagonis</option>
                         <option value="Antagonis">Antagonis</option>
-                        <option value="Pendukung">Pendukung</option>
+                        <option value="Pendukung">Supporter</option>
                         <option value="Mentor">Mentor</option>
                     </select>
                 </div>
                 
                 <div class="form-group">
-                    <label for="traits">Sifat / Kepribadian</label>
-                    <input type="text" id="traits" name="traits" placeholder="Contoh: Pemberani, keras kepala, cerdas">
+                    <label for="traits">Characteristic</label>
+                    <input type="text" id="traits" name="traits" placeholder="Examples: Brave, stubborn, intelligent">
                 </div>
 
                 <div class="form-group">
-                    <label for="backstory">Latar Belakang (Backstory)</label>
-                    <textarea id="backstory" name="backstory" rows="4" placeholder="Ceritakan masa lalu atau motivasi karakter ini..."></textarea>
+                    <label for="backstory">Backstory</label>
+                    <textarea id="backstory" name="backstory" rows="4" placeholder="Describe this character's past or motivations...."></textarea>
                 </div>
                 
-                <button type="submit" class="btn">Simpan Karakter</button>
-                <a href="workspace.php?id=<?= $project_id ?>" class="btn btn-cancel">Batal</a>
+                <button type="submit" class="btn">Save Character</button>
+                <a href="workspace.php?id=<?= $project_id ?>" class="btn btn-cancel">Cancelled</a>
             </form>
         </div>
     </div>

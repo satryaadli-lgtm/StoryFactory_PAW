@@ -19,10 +19,10 @@ $stmt->execute([':id' => $project_id]);
 $project = $stmt->fetch(PDO::FETCH_ASSOC);
 
 if (!$project) {
-    die("Proyek tidak ditemukan.");
+    die("Project Not Found.");
 }
 
-// Ambil data bab (chapters) dan hitung total kata
+
 $stmtChap = $db->prepare("SELECT * FROM chapters WHERE project_id = :id ORDER BY chapter_number ASC");
 $stmtChap->execute([':id' => $project_id]);
 $chapters = $stmtChap->fetchAll(PDO::FETCH_ASSOC);
@@ -35,7 +35,7 @@ $progress_percent = ($project['target_word_count'] > 0)
     ? min(100, round(($total_words / $project['target_word_count']) * 100, 1)) 
     : 0;
 
-// Ambil data karakter
+
 $stmtChar = $db->prepare("SELECT * FROM characters WHERE project_id = :id ORDER BY created_at DESC");
 $stmtChar->execute([':id' => $project_id]);
 $characters = $stmtChar->fetchAll(PDO::FETCH_ASSOC);
@@ -89,7 +89,7 @@ $characters = $stmtChar->fetchAll(PDO::FETCH_ASSOC);
 
     <header>
         <a href="index.php" class="logo">Story<span>Factory</span></a>
-        <a href="index.php" style="color: white; text-decoration: none;">&larr; Kembali ke Dashboard</a>
+        <a href="index.php" style="color: white; text-decoration: none;">&larr; Back To Dashboard</a>
     </header>
 
     <div class="container">
@@ -99,7 +99,7 @@ $characters = $stmtChar->fetchAll(PDO::FETCH_ASSOC);
             
             <div class="progress-wrapper">
                 <div class="progress-label">
-                    <span style="color: var(--navy-blue);">Progres Penulisan: <?= number_format($total_words) ?> / <?= number_format($project['target_word_count']) ?> Kata</span>
+                    <span style="color: var(--navy-blue);">Writing Process: <?= number_format($total_words) ?> / <?= number_format($project['target_word_count']) ?> Word</span>
                     <span style="color: var(--warm-amber);"><?= $progress_percent ?>%</span>
                 </div>
                 <div class="progress-bar-bg">
@@ -108,15 +108,15 @@ $characters = $stmtChar->fetchAll(PDO::FETCH_ASSOC);
             </div>
 
             <div class="card-actions">
-                <a href="edit_project.php?id=<?= $project_id ?>" class="btn-sm btn-edit">Edit Proyek</a>
-                <a href="delete_project.php?id=<?= $project_id ?>" class="btn-sm btn-delete" onclick="return confirm('Yakin ingin menghapus proyek ini beserta seluruh bab dan karakternya?')">Hapus Proyek</a>
+                <a href="edit_project.php?id=<?= $project_id ?>" class="btn-sm btn-edit">Edit Project</a>
+                <a href="delete_project.php?id=<?= $project_id ?>" class="btn-sm btn-delete" onclick="return confirm('Yakin ingin menghapus proyek ini beserta seluruh bab dan karakternya?')">Delete Project</a>
             </div>
         </div>
 
         <!-- Bagian Daftar Bab -->
         <div class="section-bar">
-            <h2 style="font-family: 'DM Serif Display', serif; margin: 0;">Daftar Bab (Chapters)</h2>
-            <a href="create_chapter.php?project_id=<?= $project_id ?>" class="btn">+ Tulis Bab Baru</a>
+            <h2 style="font-family: 'DM Serif Display', serif; margin: 0;">Table of contents (Chapters)</h2>
+            <a href="create_chapter.php?project_id=<?= $project_id ?>" class="btn">+ Write a new chapter</a>
         </div>
 
         <div class="chapter-list">
@@ -137,14 +137,14 @@ $characters = $stmtChar->fetchAll(PDO::FETCH_ASSOC);
                     </div>
                 <?php endforeach; ?>
             <?php else: ?>
-                <p style="color: #64748b;">Belum ada bab yang ditulis. Klik "+ Tulis Bab Baru" untuk mulai menulis naskahmu.</p>
+                <p style="color: #64748b;">No chapters have been written yet. Click "+ Write a new chapter" to Start Writing a Script.</p>
             <?php endif; ?>
         </div>
 
-        <!-- Bagian Character Codex -->
+        
         <div class="section-bar">
             <h2 style="font-family: 'DM Serif Display', serif; margin: 0;">Character Codex</h2>
-            <a href="create_character.php?project_id=<?= $project_id ?>" class="btn">+ Tambah Karakter</a>
+            <a href="create_character.php?project_id=<?= $project_id ?>" class="btn">+ Add Karakter</a>
         </div>
 
         <div class="char-grid">
@@ -162,7 +162,7 @@ $characters = $stmtChar->fetchAll(PDO::FETCH_ASSOC);
                     </div>
                 <?php endforeach; ?>
             <?php else: ?>
-                <p style="color: #64748b;">Belum ada karakter di novel ini. Klik "+ Tambah Karakter" untuk mulai mencatat.</p>
+                <p style="color: #64748b;">There are no characters in this novel yet. Click "+ Add Karakter" To Start Imagining.</p>
             <?php endif; ?>
         </div>
     </div>
